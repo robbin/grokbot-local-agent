@@ -769,6 +769,8 @@ function cmdReply(pos, flags) {
   if (!TERMINAL.has(status.state)) fail(`task ${id} is in state ${status.state}`);
   if (!isDir(status.cwd)) fail(`task cwd no longer exists: ${status.cwd}`);
   assertSessionFree(status.session, id);
+  status.reported = false;
+  writeStatus(id, status);
   execute(id, prompt, timeoutSec);
 }
 

@@ -129,10 +129,14 @@ Example status:
 }
 ```
 
-Reply reuses options from the first run. Storage timestamps are ISO UTC; displayed
-timestamps and ID generation use the host process's local timezone, not a fixed
-language-dependent timezone. status prints a human-readable summary, not every
-JSON field; inspect status.json to see exit_code directly.
+Reply reuses options from the first run. Each accepted reply resets `reported`
+to false, so its terminal outcome appears in `pending` even if the previous turn
+was acknowledged. Rejected replies leave the acknowledgment unchanged.
+
+Storage timestamps are ISO UTC; displayed timestamps and ID generation use the
+host process's local timezone, not a fixed language-dependent timezone. status
+prints a human-readable summary, not every JSON field; inspect status.json to see
+exit_code directly.
 
 ## States and exit codes
 
