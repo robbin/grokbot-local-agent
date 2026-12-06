@@ -175,6 +175,17 @@ Setup:
 routine or startup check whose shell has both variables; if the token is not
 available there, skip rather than writing it to a file.
 
+## Tests
+
+Run the CLI regression tests with Node 22+ (no dependencies required):
+
+```bash
+node --test test/pi-task.test.mjs
+```
+
+Tests use temporary task/session storage and a mock Pi executable. They do not
+call a model or send webhook notifications.
+
 ## License
 
 [MIT](LICENSE).
