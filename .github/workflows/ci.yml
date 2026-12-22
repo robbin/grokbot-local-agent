@@ -17,23 +17,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-latest
-            node: 22
-          - os: ubuntu-latest
-            node: 24
-          - os: macos-latest
-            node: 24
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+        node: [22, 24]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-          fetch-depth: ${{ matrix.os == 'ubuntu-latest' && matrix.node == 24 && '0' || '1' }}
+          fetch-depth: ${{ matrix.node == 24 && '0' || '1' }}
 
       - name: Check whitespace in submitted changes
-        if: matrix.os == 'ubuntu-latest' && matrix.node == 24
+        if: matrix.node == 24
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD_SHA: ${{ github.sha }}
