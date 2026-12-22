@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest an improvement to task tracking, webhooks, or monitoring
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or motivation
+      description: Describe the workflow gap or pain point.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the expected behavior while keeping scripts lightweight and dependency-free.
+    validations:
+      required: true

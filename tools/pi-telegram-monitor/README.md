@@ -36,8 +36,9 @@ A session is marked done after 30 s without updates following a final reply, or
 stale after 10 minutes without any update. Edits are throttled to at least 2 s
 apart; HTTP 429 is retried using `retry_after`, network errors with backoff.
 
-Thinking content and tool output bodies are never sent—only tool names, argument
-summaries and error summaries.
+Thinking content and successful tool output bodies are never sent—only tool
+names, argument summaries and redacted error summaries (truncated to 120
+characters when a tool result has `isError: true`).
 
 ## Setup
 
@@ -81,7 +82,9 @@ the token to a file. Recovery after a crash then waits for the next call.
 ## Security
 
 - The token comes only from `process.env`; it is never printed, logged or written.
-  Logs contain method names, message IDs and error codes only.
+  Logs record method names, session/file names, message IDs, step/length counts,
+  and truncated Telegram API error codes/descriptions; session names also appear
+  in Telegram message headers.
 - Only `sendMessage` and `editMessageText` are called. No `getUpdates`, no command
   handling.
 - Before sending, regexes mask likely secrets: `sk-…`, `ghp_/gho_/github_pat_…`,

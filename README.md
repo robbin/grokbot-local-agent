@@ -1,5 +1,9 @@
 # grokbot-local-agent
 
+[![CI](https://github.com/robbin/grokbot-local-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/robbin/grokbot-local-agent/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22-339933)](https://nodejs.org/)
+
 Hand heavy work from Grok Bot to a local coding agent—and wake the Bot back up
 when the job is done.
 
@@ -177,14 +181,14 @@ available there, skip rather than writing it to a file.
 
 ## Tests
 
-Run the CLI regression tests with Node 22+ (no dependencies required):
+Run the CLI and monitor regression tests with Node 22+ (no dependencies required):
 
 ```bash
-node --test test/pi-task.test.mjs
+node --test test/*.test.mjs
 ```
 
 Tests use temporary task/session storage and a mock Pi executable. They do not
-call a model or send webhook notifications.
+call a model, read `~/.pi`, or send webhook/Telegram requests.
 
 ## License
 

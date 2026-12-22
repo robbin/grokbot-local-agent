@@ -2,10 +2,8 @@
 // Pi Agent 会话 -> Telegram 单向推送（只发不收）
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os');
-const TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-const CHAT = process.env.TELEGRAM_CHAT_ID;
-if (!TOKEN) { console.error('TELEGRAM_BOT_TOKEN 未设置，退出'); process.exit(1); }
-if (!CHAT) { console.error('TELEGRAM_CHAT_ID 未设置，退出'); process.exit(1); }
+let TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+let CHAT = process.env.TELEGRAM_CHAT_ID;
 const PI_HOME = process.env.PI_HOME || path.join(os.homedir(), '.pi');
 const DIRS = [
   { dir: path.join(PI_HOME, 'agent/sessions/bot'), kind: 'session', label: 'pi-run' },
@@ -162,8 +160,6 @@ function listFiles(d) {
 }
 // 启动快照：已有文件记录当前大小，不推历史；之后追加的内容才推
 const known = new Map();
-for (const d of DIRS) for (const f of listFiles(d)) { try { known.set(f, fs.statSync(f).size); } catch {} }
-log(`启动，监听 ${DIRS.map(d => d.dir).join(', ')}；忽略已有 ${known.size} 个文件的历史内容`);
 
 let busy = false;
 async function tick() {
@@ -198,5 +194,19 @@ async function tick() {
   } catch (e) { log('tick 错误', e.message); }
   busy = false;
 }
-setInterval(tick, POLL_MS);
-process.on('SIGTERM', () => { log('收到 SIGTERM，退出'); process.exit(0); });
+function start() {
+  TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+  CHAT = process.env.TELEGRAM_CHAT_ID;
+  if (!TOKEN) { console.error('TELEGRAM_BOT_TOKEN 未设置，退出'); process.exit(1); }
+  if (!CHAT) { console.error('TELEGRAM_CHAT_ID 未设置，退出'); process.exit(1); }
+  for (const d of DIRS) for (const f of listFiles(d)) { try { known.set(f, fs.statSync(f).size); } catch {} }
+  log(`启动，监听 ${DIRS.map(d => d.dir).join(', ')}；忽略已有 ${known.size} 个文件的历史内容`);
+  setInterval(tick, POLL_MS);
+  process.on('SIGTERM', () => { log('收到 SIGTERM，退出'); process.exit(0); });
+}
+
+if (require.main === module) {
+  start();
+} else {
+  module.exports = { redact, esc, short, newState, handleSession, handleEvents, render, start };
+}

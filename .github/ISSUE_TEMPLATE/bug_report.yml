@@ -1,0 +1,27 @@
+name: Bug report
+description: Report a bug in pi-task, pi-call, or pi-telegram-monitor
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Minimal sanitized steps (never include tokens, webhook URLs, or private data).
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Node.js version, Pi version, and OS.
+      placeholder: "Node v22.x / pi x.y.z / Linux"
+    validations:
+      required: true
